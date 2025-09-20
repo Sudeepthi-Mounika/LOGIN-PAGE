@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Sign Up</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+
+      /* 🔹 Background image from your computer */
+      background: url("photo.avif") no-repeat center center fixed;
+      background-size: cover;
+
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9); /* slightly transparent white */
+      padding: 30px;
+      width: 380px;
+      border-radius: 12px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      cursor: pointer;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-bottom: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    .tab.active {
+      border-bottom: 2px solid #2575fc;
+      color: #2575fc;
+    }
+
+    form {
+      display: none;
+    }
+
+    form.active {
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: #2575fc;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1a5edb;
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .extra-links a {
+      text-decoration: none;
+      color: #2575fc;
+      font-size: 13px;
+      margin: 0 5px;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="showForm('login')">Login</div>
+      <div class="tab" onclick="showForm('signup')">Sign Up</div>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="active" onsubmit="return handleLogin(event)">
+      <h2>Login</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="Enter your username" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+      <div class="extra-links">
+        <a href="#">Forgot Password?</a>
+      </div>
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" onsubmit="return handleSignup(event)">
+      <h2>Sign Up</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="signupUser" placeholder="Choose a username" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPass" placeholder="Create a password" required>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signupConfirm" placeholder="Confirm your password" required>
+      </div>
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+  </div>
+
+  <script>
+    // Switch between Login and Sign Up
+    function showForm(formType) {
+      document.getElementById("loginForm").classList.remove("active");
+      document.getElementById("signupForm").classList.remove("active");
+      document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+
+      if (formType === "login") {
+        document.getElementById("loginForm").classList.add("active");
+        document.querySelectorAll(".tab")[0].classList.add("active");
+      } else {
+        document.getElementById("signupForm").classList.add("active");
+        document.querySelectorAll(".tab")[1].classList.add("active");
+      }
+    }
+
+    // Handle Login
+    function handleLogin(event) {
+      event.preventDefault();
+      let user = document.getElementById("loginUser").value;
+      let pass = document.getElementById("loginPass").value;
+
+      let storedUser = localStorage.getItem("username");
+      let storedPass = localStorage.getItem("password");
+
+      if (user === storedUser && pass === storedPass) {
+        alert("✅ Login Successful! Welcome " + user);
+      } else {
+        alert("❌ Invalid Username or Password!");
+      }
+      return false;
+    }
+
+    // Handle Sign Up
+    function handleSignup(event) {
+      event.preventDefault();
+      let user = document.getElementById("signupUser").value;
+      let email = document.getElementById("signupEmail").value;
+      let pass = document.getElementById("signupPass").value;
+      let confirm = document.getElementById("signupConfirm").value;
+
+      if (pass !== confirm) {
+        alert("❌ Passwords do not match!");
+        return false;
+      }
+
+      // Save credentials to localStorage
+      localStorage.setItem("username", user);
+      localStorage.setItem("email", email);
+      localStorage.setItem("password", pass);
+
+      alert("✅ Sign Up Successful! Now you can log in.");
+      showForm("login"); // Switch to login after signup
+      return false;
+    }
+  </script>
+</body>
+</html>
